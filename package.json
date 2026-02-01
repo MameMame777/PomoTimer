@@ -1,0 +1,124 @@
+{
+  "name": "pomo-timer",
+  "displayName": "Pomo Timer",
+  "description": "Simple Pomodoro timer in the status bar.",
+  "version": "1.0.0",
+  "publisher": "MameMame777",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MameMame777/PomoTimer"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:pomoTimer.start",
+    "onCommand:pomoTimer.pause",
+    "onCommand:pomoTimer.reset",
+    "onCommand:pomoTimer.skip",
+    "onCommand:pomoTimer.toggle",
+    "onCommand:pomoTimer.settings",
+    "onCommand:pomoTimer.testSound"
+  ],
+  "main": "./out/extension.js",
+  "files": [
+    "out",
+    "images",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "pomoTimer.start",
+        "title": "Pomo Timer: Start",
+        "category": "Pomo Timer"
+      },
+      {
+        "command": "pomoTimer.pause",
+        "title": "Pomo Timer: Pause",
+        "category": "Pomo Timer"
+      },
+      {
+        "command": "pomoTimer.reset",
+        "title": "Pomo Timer: Reset",
+        "category": "Pomo Timer"
+      },
+      {
+        "command": "pomoTimer.skip",
+        "title": "Pomo Timer: Skip",
+        "category": "Pomo Timer"
+      },
+      {
+        "command": "pomoTimer.toggle",
+        "title": "Pomo Timer: Toggle Start/Pause",
+        "category": "Pomo Timer"
+      },
+      {
+        "command": "pomoTimer.settings",
+        "title": "Pomo Timer: Settings",
+        "category": "Pomo Timer"
+      },
+      {
+        "command": "pomoTimer.testSound",
+        "title": "Pomo Timer: Test Sound",
+        "category": "Pomo Timer"
+      }
+    ],
+    "configuration": {
+      "title": "Pomo Timer",
+      "properties": {
+        "pomoTimer.workDuration": {
+          "type": "number",
+          "default": 25,
+          "minimum": 1,
+          "description": "Work session duration in minutes."
+        },
+        "pomoTimer.shortBreakDuration": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "Short break duration in minutes."
+        },
+        "pomoTimer.longBreakDuration": {
+          "type": "number",
+          "default": 15,
+          "minimum": 1,
+          "description": "Long break duration in minutes."
+        },
+        "pomoTimer.sessionsBeforeLongBreak": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "description": "Number of work sessions before a long break."
+        },
+        "pomoTimer.soundEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a sound when a session completes."
+        },
+        "pomoTimer.soundPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional absolute path to a sound file to play. Leave empty to use a simple system beep."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}
