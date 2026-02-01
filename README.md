@@ -1,4 +1,5 @@
 # Pomo Timer (VS Code Extension)
+<img width="128" height="128" alt="icon" src="https://github.com/user-attachments/assets/ce51955b-13ea-463a-b054-8d4ed7cad11a" />
 
 Simple Pomodoro timer that runs in the status bar with a 1-line cat face.
 
